@@ -70,7 +70,8 @@ Sempre indicare larghezza e altezza sull'`<img>` e non usare `loading="lazy"` qu
 * Nomi dei clienti elencati in testo nella barra (Harmont & Blaine, Liu Jo, Patrizia Pepe, Sease, Interparfums, Timex, Marchon, Furla, Geox, Jo Malone, Luisaviaroma): derivati dal profilo LinkedIn di Giorgia, verificare con lei quali sono nominabili
 * Loghi dei brand: il cliente ha dichiarato di avere l'autorizzazione all'uso. Il logo Ferrari è il wordmark senza cavallino, verificare che sia la versione ammessa. I PNG sono raster: se arrivano gli SVG ufficiali, sostituirli
 * Informativa privacy e cookie policy: testi di base, da far rivedere al consulente privacy prima della pubblicazione
-* Dominio e hosting: non ancora definiti
+* Dominio e hosting: non ancora definiti. Oggi c'è un'anteprima su GitHub Pages (https://ruggeroganz.github.io/GV-Studio/), pubblicata da `.github/workflows/pages.yml` a ogni push su `main`, solo la cartella `site/`
+* Indicizzazione: ogni pagina ha `<meta name="robots" content="noindex, nofollow">` subito dopo il viewport, per tenere l'anteprima fuori da Google. Va tolta da tutte e 7 le pagine al momento della pubblicazione vera
 
 ## Cose note
 
