@@ -7,11 +7,13 @@ questo script, che riscrive il blocco <style> e l'ultimo blocco <script> di ogni
 
 Uso:  python3 tools/sync_shared.py          (applica)
       python3 tools/sync_shared.py --check  (non scrive, esce con 1 se ci sono differenze)
+      python3 tools/sync_shared.py site-v2  (lavora su un'altra cartella, qui la versione 2; vale anche con --check)
 """
 import glob, os, re, sys
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 check = "--check" in sys.argv
+folder = ([a for a in sys.argv[1:] if not a.startswith("--")] or ["site"])[0]
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", folder)
 
 css = open(os.path.join(ROOT, "stile.css"), encoding="utf-8").read()
 js = open(os.path.join(ROOT, "script.js"), encoding="utf-8").read()

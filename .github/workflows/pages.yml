@@ -1,4 +1,4 @@
-# Pubblica su GitHub Pages solo la cartella site/ a ogni push su main.
+# Pubblica su GitHub Pages a ogni push su main: site/ alla radice e site-v2/ (versione 2, in prova) sotto /v2/.
 name: Pubblica su GitHub Pages
 
 on:
@@ -24,10 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verifica che le pagine siano allineate a stile.css e script.js
-        run: python3 tools/sync_shared.py --check
+        run: |
+          python3 tools/sync_shared.py --check
+          python3 tools/sync_shared.py site-v2 --check
+      - name: Compone il sito pubblicato (site/ alla radice, site-v2/ sotto v2/)
+        run: |
+          mkdir _public
+          cp -r site/. _public/
+          cp -r site-v2 _public/v2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _public
       - id: deployment
         uses: actions/deploy-pages@v4

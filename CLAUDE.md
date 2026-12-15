@@ -18,6 +18,21 @@ Sito multipagina per GV Studio S.r.l., studio di brand advisory, content strateg
 * `tools/sync_shared.py`: propaga stile.css e script.js nelle pagine (`--check` verifica senza scrivere)
 * `tools/check_layout.py`: test in browser vero (Playwright), vedi sotto
 * `tools/logo_to_ivory.py`: converte un logo originale nel formato della barra
+* `site-v2/`: versione 2 in prova, vedi la sezione dedicata più sotto. `site/` resta la versione di riferimento finché il cliente non sceglie
+
+## Versione 2 (`site-v2/`)
+
+Seconda versione costruita da zero su richiesta del cliente, che trovava la prima troppo anonima. Stesse sette pagine, stessi testi, stessi vincoli tecnici e di scrittura di questo file; cambia l'impaginazione, pensata come una presentazione.
+
+* Stile e script propri in `site-v2/stile.css` e `site-v2/script.js`, incorporati nelle pagine come nella versione 1. I due strumenti accettano il nome della cartella: `python3 tools/sync_shared.py site-v2` (anche con `--check`) e `python3 tools/check_layout.py site-v2`. Senza argomento lavorano su `site/`
+* Due colori usati a campiture piene: ogni sezione dichiara `data-theme="ink"` oppure `data-theme="paper"` e il CSS ne ricava sfondo e testo. Header, contatore di lastra e cursore usano `mix-blend-mode:difference`, quindi si leggono su entrambe
+* Le sezioni `.slide` alte quanto lo schermo si agganciano (`position:sticky`) e vengono coperte dalla successiva; `.hold` e `.hold-s` le tengono ferme per un tratto di scorrimento. Se una sezione è più alta dello schermo scorre normalmente, lo decide `layout()` in `script.js`
+* I titoli stanno in 2 righe a qualsiasi larghezza perché `fit()` in `script.js` riduce il corpo quando serve (mai lo aumenta). Si applica a `.display`, `.display-s` e a chi ha `data-fit="N"`. Non serve accorciare i testi per farli stare
+* Apertura della home: il claim è diviso in due battute (`span.beat`) che si alternano; con movimento ridotto o senza JavaScript resta la frase intera
+* `data-split` fa salire le parole da una maschera, `data-scrub` le accende seguendo lo scorrimento, `data-threads` disegna la trama di fili su un `<canvas>`, `.hz` è la galleria che scorre in orizzontale (su telefono diventa uno scorrimento a dito), `data-peek` mostra la lastra che segue il cursore in portfolio
+* Le grafiche delle lastre (`.art.a1` fino a `.a8`) sono disegni CSS a due colori, segnaposto in attesa di immagini reali. La versione 2 non usa `hero.svg`, `drappo.svg` né le `lastra-*.svg`
+* Tutti i segnaposto elencati in fondo a questo file valgono anche per la versione 2 (partita IVA, citazione, progetti, nomi dei clienti, testi legali, `noindex`)
+* Le pagine sono nate da un generatore usa e getta che non è nel repository: si modificano direttamente i file HTML
 
 ## Identità visiva
 
@@ -70,10 +85,10 @@ Sempre indicare larghezza e altezza sull'`<img>` e non usare `loading="lazy"` qu
 * Nomi dei clienti elencati in testo nella barra (Harmont & Blaine, Liu Jo, Patrizia Pepe, Sease, Interparfums, Timex, Marchon, Furla, Geox, Jo Malone, Luisaviaroma): derivati dal profilo LinkedIn di Giorgia, verificare con lei quali sono nominabili
 * Loghi dei brand: il cliente ha dichiarato di avere l'autorizzazione all'uso. Il logo Ferrari è il wordmark senza cavallino, verificare che sia la versione ammessa. I PNG sono raster: se arrivano gli SVG ufficiali, sostituirli
 * Informativa privacy e cookie policy: testi di base, da far rivedere al consulente privacy prima della pubblicazione
-* Dominio e hosting: non ancora definiti. Oggi c'è un'anteprima su GitHub Pages (https://ruggeroganz.github.io/GV-Studio/), pubblicata da `.github/workflows/pages.yml` a ogni push su `main`, solo la cartella `site/`
-* Indicizzazione: ogni pagina ha `<meta name="robots" content="noindex, nofollow">` subito dopo il viewport, per tenere l'anteprima fuori da Google. Va tolta da tutte e 7 le pagine al momento della pubblicazione vera
+* Dominio e hosting: non ancora definiti. Oggi c'è un'anteprima su GitHub Pages (https://ruggeroganz.github.io/GV-Studio/), pubblicata da `.github/workflows/pages.yml` a ogni push su `main`: la cartella `site/` alla radice e `site-v2/` sotto `/v2/` (https://ruggeroganz.github.io/GV-Studio/v2/)
+* Indicizzazione: ogni pagina ha `<meta name="robots" content="noindex, nofollow">` subito dopo il viewport, per tenere l'anteprima fuori da Google. Va tolta da tutte e 7 le pagine della versione scelta al momento della pubblicazione vera
 
 ## Cose note
 
-* Il test in browser è stato eseguito dopo l'ultima modifica: 182 controlli, 0 problemi. Nello schermo da telefono il titolo dell'apertura in home è volutamente più piccolo (circa 23 px a 360) per stare in due righe; se si vuole più impatto, accorciare il testo invece di ingrandire il corpo.
+* Il test in browser è stato eseguito dopo l'ultima modifica su entrambe le versioni: 182 controlli, 0 problemi ciascuna. Nello schermo da telefono il titolo dell'apertura in home è volutamente più piccolo (circa 23 px a 360) per stare in due righe; se si vuole più impatto, accorciare il testo invece di ingrandire il corpo.
 * Le pagine nascono da un generatore Python che non fa più parte del repository: oggi i file HTML sono la fonte di verità e si modificano direttamente.

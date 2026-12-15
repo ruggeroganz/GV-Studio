@@ -10,13 +10,15 @@ Requisiti (una tantum):
   pip install playwright
   playwright install chromium
 
-Uso:  python3 tools/check_layout.py
+Uso:  python3 tools/check_layout.py           (controlla site/)
+      python3 tools/check_layout.py site-v2   (controlla un'altra cartella, qui la versione 2)
 Esce con codice 1 se trova problemi.
 """
 import glob, os, sys
 from playwright.sync_api import sync_playwright
 
-SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "site"))
+FOLDER = ([a for a in sys.argv[1:] if not a.startswith("--")] or ["site"])[0]
+SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", FOLDER))
 PAGES = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SITE, "*.html")))
 SIZES = [(320, 640), (360, 780), (375, 800), (390, 844), (430, 930), (600, 900), (768, 1024),
          (820, 1180), (1024, 768), (1280, 800), (1440, 900), (1920, 1080), (3440, 1440)]
